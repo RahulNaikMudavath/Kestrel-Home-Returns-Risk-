@@ -32,5 +32,8 @@ sample_submission.csv
 ops-policy.pdf
 email-thread.txt
 
+# Derived row-level validation data (keep out of public git per ops-policy.pdf §10)
+artifacts/oot_val_predictions.csv
+
 # Always track predictions.csv at repo root
 !predictions.csv
