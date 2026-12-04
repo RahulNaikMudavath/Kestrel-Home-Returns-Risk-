@@ -1,0 +1,36 @@
+# Python & virtualenvs
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Environment & secrets
+.env
+*.key
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+
+# Raw Kestrel data pack (kept out of public git per ops-policy.pdf §10)
+*-train.csv
+*-test_unlabelled.csv
+*-customers.csv
+*-products.csv
+*-sample_submission.csv
+*-ops-policy.pdf
+*-email-thread.txt
+*-README.txt
+train.csv
+test_unlabelled.csv
+customers.csv
+products.csv
+sample_submission.csv
+ops-policy.pdf
+email-thread.txt
+
+# Always track predictions.csv at repo root
+!predictions.csv
