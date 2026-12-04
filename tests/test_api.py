@@ -20,6 +20,10 @@ def test_health_and_catalog() -> None:
     assert c.status_code == 200
     assert len(c.json()["products"]) == 21
 
+    ui = client.get("/")
+    assert ui.status_code == 200
+    assert "Kestrel Home" in ui.text
+
 
 def test_predict_high_risk_vs_low_risk_and_shield_guardrail() -> None:
     high_non_shield = {

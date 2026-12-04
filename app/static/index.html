@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kestrel Home — Pre-Dispatch Returns Risk Console</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --border: #dfe4ec;
+      --text: #16202e;
+      --muted: #5a6778;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #a7f3d0;
+      --amber-bg: #fffbeb;
+      --amber-fg: #92400e;
+      --amber-bd: #fde68a;
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #fecaca;
+      --shield-bg: #eef2ff;
+      --shield-fg: #3730a3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+    header .sub {
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+    .status-pill {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #86efac;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    main {
+      max-width: 1240px;
+      margin: 20px auto;
+      padding: 0 20px 40px;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      align-items: center;
+    }
+    .presets span {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+    .preset-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .preset-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1.02rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .full { grid-column: 1 / -1; }
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: #fff;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.12);
+    }
+    .submit-btn {
+      margin-top: 16px;
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .submit-btn:hover { background: var(--primary-hover); }
+    .submit-btn:disabled { opacity: 0.6; cursor: wait; }
+
+    .action-banner {
+      border-radius: 10px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .action-SHIP_NORMALLY { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+    .action-PRE_DISPATCH_CALL { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-fg); }
+    .action-HOLD_AND_VERIFY { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .action-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .action-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    .risk-badge {
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+    .shield-tag {
+      display: inline-block;
+      margin-top: 6px;
+      background: var(--shield-bg);
+      color: var(--shield-fg);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .kpi .k-label {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .kpi .k-val {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .reasons-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .reason-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #fcfdff;
+    }
+    .reason-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .delta-up { color: #b91c1c; }
+    .delta-down { color: #047857; }
+    .reason-detail {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    details {
+      margin-top: 16px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    summary {
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.78rem;
+      margin-top: 8px;
+    }
+    .err-box {
+      background: var(--red-bg);
+      color: var(--red-fg);
+      border: 1px solid var(--red-bd);
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-top: 12px;
+      font-size: 0.86rem;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Kestrel Home — Pre-Dispatch Return Risk Console</h1>
+      <div class="sub">Score orders at warehouse dispatch · Shield-safe & rupee-optimized (Policy v4.1)</div>
+    </div>
+    <div class="status-pill" id="healthPill">Checking local model...</div>
+  </header>
+
+  <main>
+    <div class="presets">
+      <span>Quick test orders:</span>
+      <button type="button" class="preset-btn" onclick="applyPreset('hold')">High-Risk COD Heater (Verify/Hold)</button>
+      <button type="button" class="preset-btn" onclick="applyPreset('call_rv')">High-Value COD Robot Vacuum (Call)</button>
+      <button type="button" class="preset-btn" onclick="applyPreset('shield')">Shield Member Repeat Buyer (Protected)</button>
+      <button type="button" class="preset-btn" onclick="applyPreset('safe')">Low-Risk Prepaid UPI Fan (Ship)</button>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Dispatch Order Snapshot</h2>
+        <form id="orderForm">
+          <div class="form-grid">
+            <div>
+              <label for="order_id">Order ID</label>
+              <input id="order_id" value="KO2690001" required />
+            </div>
+            <div>
+              <label for="order_placed_at">Order Placed At (IST)</label>
+              <input id="order_placed_at" value="2026-07-15 19:30" required />
+            </div>
+            <div class="full">
+              <label for="sku">Product SKU</label>
+              <select id="sku"></select>
+            </div>
+            <div>
+              <label for="payment_mode">Payment Mode</label>
+              <select id="payment_mode">
+                <option value="cod">cod (Cash on Delivery)</option>
+                <option value="prepaid_upi">prepaid_upi</option>
+                <option value="prepaid_card">prepaid_card</option>
+                <option value="emi">emi</option>
+              </select>
+            </div>
+            <div>
+              <label for="sales_channel">Sales Channel</label>
+              <select id="sales_channel">
+                <option value="marketplace">marketplace</option>
+                <option value="app">app</option>
+                <option value="web">web</option>
+                <option value="partner_outlet">partner_outlet</option>
+              </select>
+            </div>
+            <div>
+              <label for="city">Customer City</label>
+              <select id="city"></select>
+            </div>
+            <div>
+              <label for="delivery_pincode">Delivery Pincode (000000 = walk-in)</label>
+              <input id="delivery_pincode" value="440001" required />
+            </div>
+            <div>
+              <label for="discount_pct">Checkout Discount (%)</label>
+              <input id="discount_pct" type="number" min="0" max="90" step="1" value="15" required />
+            </div>
+            <div>
+              <label for="qty">Quantity</label>
+              <input id="qty" type="number" min="1" max="20" value="1" required />
+            </div>
+            <div>
+              <label for="promised_delivery_days">Promised Delivery (Days)</label>
+              <input id="promised_delivery_days" type="number" min="1" max="30" value="7" required />
+            </div>
+            <div>
+              <label for="shield_member">Kestrel Shield Member</label>
+              <select id="shield_member">
+                <option value="N">N (Standard Warranty)</option>
+                <option value="Y">Y (Shield Member)</option>
+              </select>
+            </div>
+            <div>
+              <label for="customer_prior_orders">Customer Prior Orders</label>
+              <input id="customer_prior_orders" type="number" min="0" value="2" required />
+            </div>
+            <div>
+              <label for="customer_prior_returns">Customer Prior Returns</label>
+              <input id="customer_prior_returns" type="number" min="0" value="1" required />
+            </div>
+            <div>
+              <label for="is_gift">Gift Order</label>
+              <select id="is_gift">
+                <option value="N">N</option>
+                <option value="Y">Y</option>
+              </select>
+            </div>
+            <div>
+              <label for="delivery_note">Delivery Note</label>
+              <input id="delivery_note" placeholder="e.g. Call before delivery" value="Call before delivery" />
+            </div>
+          </div>
+          <div class="err-box" id="errorBox"></div>
+          <button type="submit" class="submit-btn" id="submitBtn">Evaluate Dispatch Risk</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>2. Model Decision & Employee Reasons</h2>
+        <div id="resultContainer">
+          <div class="action-banner action-PRE_DISPATCH_CALL" id="actionBanner">
+            <div class="action-top">
+              <div class="action-title" id="actionTitle">Ready to score order</div>
+              <div class="risk-badge" id="riskPct">--%</div>
+            </div>
+            <div id="actionReason" style="margin-top:6px; font-size:0.9rem;">
+              Adjust order details or select a preset and click Evaluate Dispatch Risk.
+            </div>
+            <div class="shield-tag" id="shieldTag" style="display:none;">
+              SHIELD GUARDRAIL ACTIVE — Never auto-hold high-LTV Shield member
+            </div>
+          </div>
+
+          <div class="kpi-row">
+            <div class="kpi">
+              <div class="k-label">If Shipped (Exp. Return Cost)</div>
+              <div class="k-val" id="kpiShipCost">--</div>
+            </div>
+            <div class="kpi">
+              <div class="k-label">Action Cost / Risk</div>
+              <div class="k-val" id="kpiIntCost">--</div>
+            </div>
+            <div class="kpi">
+              <div class="k-label">Expected Net Savings</div>
+              <div class="k-val" id="kpiSavings">--</div>
+            </div>
+          </div>
+
+          <div style="font-size:0.86rem; font-weight:700; margin-bottom:8px;">
+            Why the model scored this order (<span id="orderValueSpan">--</span> · API Cost: ₹0.00):
+          </div>
+          <ul class="reasons-list" id="reasonsList"></ul>
+
+          <details>
+            <summary>Inspect raw JSON request & response (/predict)</summary>
+            <pre id="rawJson">{}</pre>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const CITY_PINS = {
+      Aurangabad: "440001", Bengaluru: "560001", Bhopal: "440002", Chennai: "600001",
+      Coimbatore: "440003", Delhi: "110001", Hubballi: "440004", Hyderabad: "500001",
+      Indore: "440005", Jaipur: "440006", Kota: "440007", Lucknow: "440008",
+      Mumbai: "400001", Mysuru: "440009", Nagpur: "440010", Nashik: "440011",
+      Pune: "411001", Warangal: "440012"
+    };
+
+    const PRESETS = {
+      hold: {
+        order_id: "KO2690101", sku: "KH-RH-01", payment_mode: "cod", sales_channel: "marketplace",
+        city: "Aurangabad", delivery_pincode: "440001", discount_pct: 30, qty: 1,
+        promised_delivery_days: 9, shield_member: "N", customer_prior_orders: 2,
+        customer_prior_returns: 2, is_gift: "Y", delivery_note: "Call before delivery"
+      },
+      call_rv: {
+        order_id: "KO2690102", sku: "KH-RV-03", payment_mode: "cod", sales_channel: "marketplace",
+        city: "Nagpur", delivery_pincode: "440010", discount_pct: 20, qty: 1,
+        promised_delivery_days: 8, shield_member: "N", customer_prior_orders: 2,
+        customer_prior_returns: 1, is_gift: "N", delivery_note: "Call before delivery"
+      },
+      shield: {
+        order_id: "KO2690103", sku: "KH-WP-02", payment_mode: "cod", sales_channel: "app",
+        city: "Pune", delivery_pincode: "411001", discount_pct: 12, qty: 1,
+        promised_delivery_days: 6, shield_member: "Y", customer_prior_orders: 4,
+        customer_prior_returns: 2, is_gift: "N", delivery_note: ""
+      },
+      safe: {
+        order_id: "KO2690104", sku: "KH-CF-01", payment_mode: "prepaid_upi", sales_channel: "app",
+        city: "Chennai", delivery_pincode: "600001", discount_pct: 2, qty: 1,
+        promised_delivery_days: 2, shield_member: "N", customer_prior_orders: 3,
+        customer_prior_returns: 0, is_gift: "N", delivery_note: "Leave with security"
+      }
+    };
+
+    const ACTION_LABELS = {
+      SHIP_NORMALLY: "DISPATCH IMMEDIATELY (SHIP NORMALLY)",
+      PRE_DISPATCH_CALL: "PLACE PRE-DISPATCH CONFIRMATION CALL (Rs 45)",
+      HOLD_AND_VERIFY: "HOLD & VERIFY BEFORE DISPATCH"
+    };
+
+    async function init() {
+      try {
+        const [hRes, cRes] = await Promise.all([fetch("/health"), fetch("/catalog")]);
+        const health = await hRes.json();
+        const cat = await cRes.json();
+
+        const pill = document.getElementById("healthPill");
+        pill.textContent = health.model_ready
+          ? "Local Model Ready · External API Cost: ₹0"
+          : "Model Missing — Run python -m src.train";
+
+        const skuSel = document.getElementById("sku");
+        cat.products.forEach(p => {
+          const opt = document.createElement("option");
+          opt.value = p.sku;
+          opt.textContent = `${p.sku} — ${p.model_name} (₹${p.list_price_inr.toLocaleString("en-IN")}, ${p.warranty_months}m)`;
+          skuSel.appendChild(opt);
+        });
+
+        const citySel = document.getElementById("city");
+        cat.cities.forEach(c => {
+          const opt = document.createElement("option");
+          opt.value = c;
+          opt.textContent = `${c} (${cat.city_to_state[c]})`;
+          citySel.appendChild(opt);
+        });
+        citySel.addEventListener("change", () => {
+          document.getElementById("delivery_pincode").value = CITY_PINS[citySel.value] || "440001";
+        });
+
+        applyPreset("call_rv");
+      } catch (err) {
+        document.getElementById("healthPill").textContent = "Backend unreachable";
+      }
+    }
+
+    function applyPreset(key) {
+      const p = PRESETS[key];
+      Object.entries(p).forEach(([k, v]) => {
+        const el = document.getElementById(k);
+        if (el) el.value = v;
+      });
+      evaluateOrder();
+    }
+
+    async function evaluateOrder() {
+      const errBox = document.getElementById("errorBox");
+      errBox.style.display = "none";
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+
+      const payload = {
+        order_id: document.getElementById("order_id").value.trim(),
+        order_placed_at: document.getElementById("order_placed_at").value.trim(),
+        sku: document.getElementById("sku").value,
+        payment_mode: document.getElementById("payment_mode").value,
+        sales_channel: document.getElementById("sales_channel").value,
+        city: document.getElementById("city").value,
+        delivery_pincode: document.getElementById("delivery_pincode").value.trim(),
+        discount_pct: Number(document.getElementById("discount_pct").value),
+        qty: Number(document.getElementById("qty").value),
+        promised_delivery_days: Number(document.getElementById("promised_delivery_days").value),
+        shield_member: document.getElementById("shield_member").value,
+        customer_prior_orders: Number(document.getElementById("customer_prior_orders").value),
+        customer_prior_returns: Number(document.getElementById("customer_prior_returns").value),
+        is_gift: document.getElementById("is_gift").value,
+        delivery_note: document.getElementById("delivery_note").value
+      };
+
+      try {
+        const res = await fetch("/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.detail || "Validation error");
+        }
+        renderResult(payload, data);
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.style.display = "block";
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function renderResult(payload, data) {
+      const banner = document.getElementById("actionBanner");
+      banner.className = `action-banner action-${data.recommended_action}`;
+      document.getElementById("actionTitle").textContent = ACTION_LABELS[data.recommended_action] || data.recommended_action;
+      document.getElementById("riskPct").textContent = `${data.score_pct.toFixed(1)}% Return Risk`;
+      document.getElementById("actionReason").textContent = data.action_reason;
+      document.getElementById("shieldTag").style.display = data.shield_protected ? "inline-block" : "none";
+
+      document.getElementById("kpiShipCost").textContent = `₹${data.expected_return_cost_ship_inr.toFixed(0)}`;
+      document.getElementById("kpiIntCost").textContent = `₹${data.expected_intervention_cost_inr.toFixed(0)}`;
+      document.getElementById("kpiSavings").textContent = `₹${data.expected_net_savings_inr.toFixed(0)}`;
+      document.getElementById("orderValueSpan").textContent = `Order Value: ₹${data.clean_order_value_inr.toLocaleString("en-IN")}`;
+
+      const list = document.getElementById("reasonsList");
+      list.innerHTML = "";
+      if (data.reasons.length === 0) {
+        list.innerHTML = `<li class="reason-item"><div class="reason-head">Matches baseline Kestrel order profile</div></li>`;
+      } else {
+        data.reasons.forEach(r => {
+          const sign = r.impact_pct_pts > 0 ? "+" : "";
+          const cls = r.impact_pct_pts > 0 ? "delta-up" : "delta-down";
+          const li = document.createElement("li");
+          li.className = "reason-item";
+          li.innerHTML = `
+            <div class="reason-head">
+              <span>${r.headline}</span>
+              <span class="${cls}">${sign}${r.impact_pct_pts.toFixed(1)} pts</span>
+            </div>
+            <div class="reason-detail">${r.detail}</div>
+          `;
+          list.appendChild(li);
+        });
+      }
+
+      document.getElementById("rawJson").textContent = JSON.stringify({ request: payload, response: data }, null, 2);
+    }
+
+    document.getElementById("orderForm").addEventListener("submit", e => {
+      e.preventDefault();
+      evaluateOrder();
+    });
+
+    init();
+  </script>
+</body>
+</html>
