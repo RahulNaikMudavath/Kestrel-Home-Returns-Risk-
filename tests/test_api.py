@@ -41,8 +41,17 @@ def test_predict_high_risk_vs_low_risk_and_shield_guardrail() -> None:
     assert r1.status_code == 200
     d1 = r1.json()
     assert d1["return_probability"] > 0.45
-    assert d1["recommended_action"] == "HOLD_AND_VERIFY"
+    # High-value SKU (KH-RV-03 ~Rs 22k): Rs 45 call beats losing 12% hold-cancellation margin (~Rs 668)
+    assert d1["recommended_action"] == "PRE_DISPATCH_CALL"
     assert len(d1["reasons"]) >= 1
+
+    # Lower-value extreme-risk non-Shield order triggers HOLD_AND_VERIFY
+    low_val_extreme = {**high_non_shield, "order_id": "API-TEST-HOLD", "sku": "KH-RH-01", "discount_pct": 30.0}
+    r_hold = client.post("/predict", json=low_val_extreme)
+    assert r_hold.status_code == 200
+    d_hold = r_hold.json()
+    assert d_hold["return_probability"] > 0.45
+    assert d_hold["recommended_action"] == "HOLD_AND_VERIFY"
 
     # Same high-risk profile for Shield member must NOT auto-hold
     high_shield = {**high_non_shield, "order_id": "API-TEST-2", "shield_member": "Y"}
