@@ -1,0 +1,611 @@
+{
+  "shapes": {
+    "train": [
+      11155,
+      21
+    ],
+    "test": [
+      2096,
+      20
+    ],
+    "customers": [
+      9000,
+      5
+    ],
+    "products": [
+      21,
+      6
+    ]
+  },
+  "date_ranges": {
+    "train_min": "2025-04-01 00:22:00",
+    "train_max": "2026-06-30 23:08:00",
+    "test_min": "2026-07-01 00:51:00",
+    "test_max": "2026-09-30 23:46:00"
+  },
+  "missing_counts": {
+    "train": {
+      "order_id": 0,
+      "order_placed_at": 0,
+      "customer_id": 0,
+      "sku": 0,
+      "sales_channel": 0,
+      "payment_mode": 0,
+      "discount_pct": 0,
+      "qty": 0,
+      "order_value_inr": 0,
+      "promised_delivery_days": 0,
+      "delivery_pincode": 0,
+      "is_gift": 0,
+      "customer_prior_orders": 0,
+      "customer_prior_returns": 0,
+      "delivery_note": 2752,
+      "last_service_event_type": 0,
+      "pickup_scheduled_at": 9855,
+      "source": 0,
+      "returned": 0,
+      "order_placed_dt": 0,
+      "order_month": 0
+    },
+    "test": {
+      "order_id": 0,
+      "order_placed_at": 0,
+      "customer_id": 0,
+      "sku": 0,
+      "sales_channel": 0,
+      "payment_mode": 0,
+      "discount_pct": 0,
+      "qty": 0,
+      "order_value_inr": 0,
+      "promised_delivery_days": 0,
+      "delivery_pincode": 0,
+      "is_gift": 0,
+      "customer_prior_orders": 0,
+      "customer_prior_returns": 0,
+      "delivery_note": 538,
+      "last_service_event_type": 0,
+      "pickup_scheduled_at": 2096,
+      "source": 0,
+      "order_placed_dt": 0,
+      "order_month": 0
+    },
+    "customers": {
+      "customer_id": 0,
+      "city": 0,
+      "state": 0,
+      "signup_date": 0,
+      "shield_member": 0
+    },
+    "products": {
+      "sku": 0,
+      "family": 0,
+      "model_name": 0,
+      "list_price_inr": 0,
+      "warranty_months": 0,
+      "launch_date": 0
+    }
+  },
+  "target_rate_raw": 0.11358135365307037,
+  "target_counts_raw": {
+    "0": 9888,
+    "1": 1267
+  },
+  "duplicates": {
+    "train_dup_order_id": 651,
+    "test_dup_order_id": 0,
+    "train_dup_business_key": 1302,
+    "test_dup_business_key": 0,
+    "train_source_counts": {
+      "crm": 10504,
+      "partner_feed": 651
+    },
+    "test_source_counts": {
+      "crm": 2096
+    },
+    "train_exact_ts_dup_rows": 1302,
+    "train_exact_ts_dup_groups": 651,
+    "train_exact_ts_target_conflicts": 0,
+    "train_exact_ts_sources": {
+      "partner_feed": 651,
+      "crm": 651
+    },
+    "partner_outlet_same_cust_sku_within_1h": 552,
+    "partner_outlet_same_cust_sku_within_24h": 552
+  },
+  "leakage_audit": {
+    "train_service_event_vs_return": {
+      "DEMO_DONE": {
+        "count": 1507,
+        "return_rate": 0.0
+      },
+      "INSTALL_DONE": {
+        "count": 1437,
+        "return_rate": 0.0
+      },
+      "NONE": {
+        "count": 6946,
+        "return_rate": 0.042902389864670314
+      },
+      "REVERSE_PICKUP": {
+        "count": 789,
+        "return_rate": 1.0
+      },
+      "TECH_VISIT": {
+        "count": 476,
+        "return_rate": 0.37815126050420167
+      }
+    },
+    "test_service_event_counts": {
+      "NONE": 1553,
+      "INSTALL_BOOKED": 543
+    },
+    "train_pickup_non_null": 1300,
+    "train_pickup_non_null_return_rate": 0.9161538461538462,
+    "test_pickup_non_null": 0,
+    "pickup_hours_stats_pre_oct": {
+      "count": 508.0,
+      "mean": 270.87007874015745,
+      "std": 109.52394229253943,
+      "min": 96.0,
+      "25%": 174.75,
+      "50%": 266.0,
+      "75%": 365.25,
+      "max": 465.0
+    },
+    "pickup_hours_stats_post_oct": {
+      "count": 792.0,
+      "mean": 280.6363636363636,
+      "std": 109.00729671309591,
+      "min": 96.0,
+      "25%": 193.0,
+      "50%": 272.0,
+      "75%": 368.0,
+      "max": 465.0
+    }
+  },
+  "train_payment_audit": {
+    "anomaly_count": 748,
+    "anomaly_months": {
+      "2025-10": 748
+    },
+    "anomaly_ratio_examples": [
+      {
+        "order_month": "2025-10",
+        "order_value_inr": 388638.0,
+        "expected_value_inr": 3886.38,
+        "value_ratio": 100.0
+      },
+      {
+        "order_month": "2025-10",
+        "order_value_inr": 335904.0,
+        "expected_value_inr": 3359.04,
+        "value_ratio": 100.0
+      },
+      {
+        "order_month": "2025-10",
+        "order_value_inr": 335904.0,
+        "expected_value_inr": 3359.04,
+        "value_ratio": 100.0
+      },
+      {
+        "order_month": "2025-10",
+        "order_value_inr": 1424905.0,
+        "expected_value_inr": 14249.05,
+        "value_ratio": 100.0
+      },
+      {
+        "order_month": "2025-10",
+        "order_value_inr": 2791612.0,
+        "expected_value_inr": 27916.12,
+        "value_ratio": 100.0
+      }
+    ],
+    "ratio_by_month": {
+      "2025-04": {
+        "count": 698,
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0
+      },
+      "2025-05": {
+        "count": 708,
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0
+      },
+      "2025-06": {
+        "count": 721,
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0
+      },
+      "2025-07": {
+        "count": 785,
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0
+      },
+      "2025-08": {
+        "count": 759,
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0
+      },
+      "2025-09": {
+        "count": 747,
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0
+      },
+      "2025-10": {
+        "count": 748,
+        "min": 100.0,
+        "median": 100.0,
+        "max": 100.0
+      },
+      "2025-11": {
+        "count": 737,
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0
+      },
+      "2025-12": {
+        "count": 723,
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0
+      },
+      "2026-01": {
+        "count": 769,
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0
+      },
+      "2026-02": {
+        "count": 710,
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0
+      },
+      "2026-03": {
+        "count": 789,
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0
+      },
+      "2026-04": {
+        "count": 760,
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0
+      },
+      "2026-05": {
+        "count": 759,
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0
+      },
+      "2026-06": {
+        "count": 742,
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0
+      }
+    }
+  },
+  "test_payment_audit": {
+    "anomaly_count": 0,
+    "anomaly_months": {},
+    "anomaly_ratio_examples": [],
+    "ratio_by_month": {
+      "2026-07": {
+        "count": 668,
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0
+      },
+      "2026-08": {
+        "count": 733,
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0
+      },
+      "2026-09": {
+        "count": 695,
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0
+      }
+    }
+  },
+  "monthly_train": {
+    "2025-04": {
+      "orders": 698,
+      "return_rate": 0.1461,
+      "shield_share": 0.2364
+    },
+    "2025-05": {
+      "orders": 708,
+      "return_rate": 0.1172,
+      "shield_share": 0.1977
+    },
+    "2025-06": {
+      "orders": 721,
+      "return_rate": 0.0971,
+      "shield_share": 0.2427
+    },
+    "2025-07": {
+      "orders": 785,
+      "return_rate": 0.1185,
+      "shield_share": 0.2191
+    },
+    "2025-08": {
+      "orders": 759,
+      "return_rate": 0.1252,
+      "shield_share": 0.2055
+    },
+    "2025-09": {
+      "orders": 747,
+      "return_rate": 0.0817,
+      "shield_share": 0.2316
+    },
+    "2025-10": {
+      "orders": 748,
+      "return_rate": 0.115,
+      "shield_share": 0.2353
+    },
+    "2025-11": {
+      "orders": 737,
+      "return_rate": 0.1085,
+      "shield_share": 0.1913
+    },
+    "2025-12": {
+      "orders": 723,
+      "return_rate": 0.101,
+      "shield_share": 0.1936
+    },
+    "2026-01": {
+      "orders": 769,
+      "return_rate": 0.1105,
+      "shield_share": 0.2237
+    },
+    "2026-02": {
+      "orders": 710,
+      "return_rate": 0.131,
+      "shield_share": 0.2394
+    },
+    "2026-03": {
+      "orders": 789,
+      "return_rate": 0.1115,
+      "shield_share": 0.2231
+    },
+    "2026-04": {
+      "orders": 760,
+      "return_rate": 0.1197,
+      "shield_share": 0.2329
+    },
+    "2026-05": {
+      "orders": 759,
+      "return_rate": 0.112,
+      "shield_share": 0.195
+    },
+    "2026-06": {
+      "orders": 742,
+      "return_rate": 0.1105,
+      "shield_share": 0.2507
+    }
+  },
+  "monthly_test_counts": {
+    "2026-07": 668,
+    "2026-08": 733,
+    "2026-09": 695
+  },
+  "segment_sales_channel": {
+    "app": {
+      "orders": 3613,
+      "return_rate": 0.1071
+    },
+    "marketplace": {
+      "orders": 2906,
+      "return_rate": 0.1352
+    },
+    "partner_outlet": {
+      "orders": 1839,
+      "return_rate": 0.0962
+    },
+    "web": {
+      "orders": 2797,
+      "return_rate": 0.1108
+    }
+  },
+  "segment_payment_mode": {
+    "cod": {
+      "orders": 3355,
+      "return_rate": 0.1884
+    },
+    "emi": {
+      "orders": 1360,
+      "return_rate": 0.0897
+    },
+    "prepaid_card": {
+      "orders": 2290,
+      "return_rate": 0.0865
+    },
+    "prepaid_upi": {
+      "orders": 4150,
+      "return_rate": 0.0759
+    }
+  },
+  "segment_shield_member": {
+    "N": {
+      "orders": 8688,
+      "return_rate": 0.0927
+    },
+    "Y": {
+      "orders": 2467,
+      "return_rate": 0.1873
+    }
+  },
+  "segment_family": {
+    "Air Fryer": {
+      "orders": 1613,
+      "return_rate": 0.1197
+    },
+    "Ceiling Fan": {
+      "orders": 1637,
+      "return_rate": 0.0654
+    },
+    "Induction Cooktop": {
+      "orders": 1560,
+      "return_rate": 0.0827
+    },
+    "Mixer Grinder": {
+      "orders": 1540,
+      "return_rate": 0.0682
+    },
+    "Robot Vacuum": {
+      "orders": 1655,
+      "return_rate": 0.1927
+    },
+    "Room Heater": {
+      "orders": 1620,
+      "return_rate": 0.1154
+    },
+    "Water Purifier": {
+      "orders": 1530,
+      "return_rate": 0.1484
+    }
+  },
+  "segment_is_gift": {
+    "N": {
+      "orders": 10387,
+      "return_rate": 0.1098
+    },
+    "Y": {
+      "orders": 768,
+      "return_rate": 0.1654
+    }
+  },
+  "segment_source": {
+    "crm": {
+      "orders": 10504,
+      "return_rate": 0.1142
+    },
+    "partner_feed": {
+      "orders": 651,
+      "return_rate": 0.1029
+    }
+  },
+  "pincode_audit": {
+    "train_zero_pincode": 889,
+    "train_zero_pincode_return_rate": 0.12598425196850394,
+    "test_zero_pincode": 176,
+    "test_customer_overlap_with_train": 1436,
+    "test_unique_customers": 1878,
+    "test_returning_customers_overlap": 1290
+  },
+  "top_delivery_notes": {
+    "<EMPTY>": {
+      "orders": 2752,
+      "return_rate": 0.1217
+    },
+    "Fragile - handle with care": {
+      "orders": 710,
+      "return_rate": 0.093
+    },
+    "Leave with security": {
+      "orders": 703,
+      "return_rate": 0.0967
+    },
+    "Office address, weekdays only": {
+      "orders": 701,
+      "return_rate": 0.1113
+    },
+    "Third floor, no lift": {
+      "orders": 696,
+      "return_rate": 0.1092
+    },
+    "Do not call, WhatsApp only": {
+      "orders": 690,
+      "return_rate": 0.1058
+    },
+    "Ring twice": {
+      "orders": 683,
+      "return_rate": 0.1157
+    },
+    "Call before delivery": {
+      "orders": 682,
+      "return_rate": 0.1305
+    },
+    "Customer requested morning slot": {
+      "orders": 674,
+      "return_rate": 0.1142
+    },
+    "Deliver after 6 pm": {
+      "orders": 657,
+      "return_rate": 0.1111
+    },
+    "Landmark: opposite Reliance Fresh": {
+      "orders": 136,
+      "return_rate": 0.1176
+    },
+    "Landmark: opposite Metro pillar 112": {
+      "orders": 127,
+      "return_rate": 0.0945
+    },
+    "Landmark: opposite St. Mary's school": {
+      "orders": 121,
+      "return_rate": 0.1074
+    },
+    "Landmark: opposite Big Bazaar": {
+      "orders": 121,
+      "return_rate": 0.1488
+    },
+    "Landmark: opposite HP petrol pump": {
+      "orders": 118,
+      "return_rate": 0.178
+    },
+    "Landmark: opposite Axis Bank ATM": {
+      "orders": 108,
+      "return_rate": 0.0833
+    },
+    "Deliver to neighbour flat 11B if not home": {
+      "orders": 17,
+      "return_rate": 0.1176
+    },
+    "Deliver to neighbour flat 6A if not home": {
+      "orders": 16,
+      "return_rate": 0.0625
+    },
+    "Deliver to neighbour flat 14A if not home": {
+      "orders": 16,
+      "return_rate": 0.0
+    },
+    "Deliver to neighbour flat 19A if not home": {
+      "orders": 16,
+      "return_rate": 0.0625
+    }
+  },
+  "prior_return_bins": {
+    "no_prior_orders": {
+      "orders": 3173,
+      "return_rate": 0.087
+    },
+    "0%": {
+      "orders": 6500,
+      "return_rate": 0.0915
+    },
+    "1-25%": {
+      "orders": 165,
+      "return_rate": 0.2485
+    },
+    "26-50%": {
+      "orders": 783,
+      "return_rate": 0.249
+    },
+    ">50%": {
+      "orders": 534,
+      "return_rate": 0.2996
+    }
+  }
+}
