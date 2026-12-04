@@ -1,0 +1,156 @@
+{
+  "oot_orders": 2126,
+  "oot_actual_returns": 245,
+  "oot_baseline_return_cost_inr": 281750.0,
+  "assumed_gross_margin_pct": 0.25,
+  "blanket_hold_comparisons": [
+    {
+      "policy": "Blanket Hold (p >= 0.18)",
+      "flagged_orders": 374,
+      "flagged_pct": 0.1759,
+      "shield_orders_impacted": 170,
+      "prevented_returns_est": 61.0,
+      "intervention_or_cancel_cost_inr": 131856.0,
+      "remaining_return_cost_inr": 211600.0,
+      "total_cost_inr": 343456.0,
+      "net_savings_3mo_inr": -61706.0,
+      "annualized_net_savings_inr": -246823.0
+    },
+    {
+      "policy": "Blanket Hold (p >= 0.25)",
+      "flagged_orders": 232,
+      "flagged_pct": 0.1091,
+      "shield_orders_impacted": 108,
+      "prevented_returns_est": 47.0,
+      "intervention_or_cancel_cost_inr": 87701.0,
+      "remaining_return_cost_inr": 227700.0,
+      "total_cost_inr": 315401.0,
+      "net_savings_3mo_inr": -33651.0,
+      "annualized_net_savings_inr": -134605.0
+    },
+    {
+      "policy": "Blanket Hold (p >= 0.35)",
+      "flagged_orders": 118,
+      "flagged_pct": 0.0555,
+      "shield_orders_impacted": 59,
+      "prevented_returns_est": 33.5,
+      "intervention_or_cancel_cost_inr": 45991.0,
+      "remaining_return_cost_inr": 243225.0,
+      "total_cost_inr": 289216.0,
+      "net_savings_3mo_inr": -7466.0,
+      "annualized_net_savings_inr": -29863.0
+    },
+    {
+      "policy": "Blanket Hold (p >= 0.50)",
+      "flagged_orders": 45,
+      "flagged_pct": 0.0212,
+      "shield_orders_impacted": 25,
+      "prevented_returns_est": 16.5,
+      "intervention_or_cancel_cost_inr": 17258.0,
+      "remaining_return_cost_inr": 262775.0,
+      "total_cost_inr": 280033.0,
+      "net_savings_3mo_inr": 1717.0,
+      "annualized_net_savings_inr": 6867.0
+    }
+  ],
+  "call_only_comparisons": [
+    {
+      "policy": "Call Only (p >= 0.12)",
+      "flagged_orders": 602,
+      "flagged_pct": 0.2832,
+      "shield_orders_impacted": 0,
+      "prevented_returns_est": 54.9,
+      "intervention_or_cancel_cost_inr": 27090.0,
+      "remaining_return_cost_inr": 218558.0,
+      "total_cost_inr": 245648.0,
+      "net_savings_3mo_inr": 36102.0,
+      "annualized_net_savings_inr": 144410.0
+    },
+    {
+      "policy": "Call Only (p >= 0.15)",
+      "flagged_orders": 463,
+      "flagged_pct": 0.2178,
+      "shield_orders_impacted": 0,
+      "prevented_returns_est": 49.0,
+      "intervention_or_cancel_cost_inr": 20835.0,
+      "remaining_return_cost_inr": 225400.0,
+      "total_cost_inr": 246235.0,
+      "net_savings_3mo_inr": 35515.0,
+      "annualized_net_savings_inr": 142060.0
+    },
+    {
+      "policy": "Call Only (p >= 0.18)",
+      "flagged_orders": 374,
+      "flagged_pct": 0.1759,
+      "shield_orders_impacted": 0,
+      "prevented_returns_est": 42.7,
+      "intervention_or_cancel_cost_inr": 16830.0,
+      "remaining_return_cost_inr": 232645.0,
+      "total_cost_inr": 249475.0,
+      "net_savings_3mo_inr": 32275.0,
+      "annualized_net_savings_inr": 129100.0
+    },
+    {
+      "policy": "Call Only (p >= 0.20)",
+      "flagged_orders": 316,
+      "flagged_pct": 0.1486,
+      "shield_orders_impacted": 0,
+      "prevented_returns_est": 39.5,
+      "intervention_or_cancel_cost_inr": 14220.0,
+      "remaining_return_cost_inr": 236268.0,
+      "total_cost_inr": 250488.0,
+      "net_savings_3mo_inr": 31262.0,
+      "annualized_net_savings_inr": 125050.0
+    },
+    {
+      "policy": "Call Only (p >= 0.25)",
+      "flagged_orders": 232,
+      "flagged_pct": 0.1091,
+      "shield_orders_impacted": 0,
+      "prevented_returns_est": 32.9,
+      "intervention_or_cancel_cost_inr": 10440.0,
+      "remaining_return_cost_inr": 243915.0,
+      "total_cost_inr": 254355.0,
+      "net_savings_3mo_inr": 27395.0,
+      "annualized_net_savings_inr": 109580.0
+    }
+  ],
+  "recommended_tiered": {
+    "policy": "Recommended Tiered (Call >= 0.15, Hold Non-Shield >= 0.45 when margin-safe)",
+    "calls_count": 456,
+    "holds_count": 7,
+    "flagged_orders": 463,
+    "flagged_pct": 0.2178,
+    "shield_orders_held": 0,
+    "prevented_returns_est": 49.7,
+    "call_cost_inr": 20520.0,
+    "cancel_loss_inr": 700.0,
+    "intervention_or_cancel_cost_inr": 21220.0,
+    "remaining_return_cost_inr": 224538.0,
+    "total_cost_inr": 245758.0,
+    "net_savings_3mo_inr": 35992.0,
+    "annualized_net_savings_inr": 143970.0
+  },
+  "sensitivity_margin_15_to_35": {
+    "0.15": {
+      "blanket_hold_025": 1429.0,
+      "recommended_tiered": 36735.0
+    },
+    "0.2": {
+      "blanket_hold_025": -16111.0,
+      "recommended_tiered": 36315.0
+    },
+    "0.25": {
+      "blanket_hold_025": -33651.0,
+      "recommended_tiered": 35992.0
+    },
+    "0.3": {
+      "blanket_hold_025": -51191.0,
+      "recommended_tiered": 35940.0
+    },
+    "0.35": {
+      "blanket_hold_025": -68732.0,
+      "recommended_tiered": 35858.0
+    }
+  }
+}

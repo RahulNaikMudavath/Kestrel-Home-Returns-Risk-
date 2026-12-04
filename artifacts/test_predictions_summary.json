@@ -1,0 +1,27 @@
+{
+  "rows": 2096,
+  "columns": [
+    "order_id",
+    "score"
+  ],
+  "nan_count": 0,
+  "score_min": 0.009909,
+  "score_p25": 0.03732118101996454,
+  "score_median": 0.06905554943607245,
+  "score_mean": 0.11402585257704172,
+  "score_p75": 0.13538796249534008,
+  "score_p90": 0.263237965888633,
+  "score_max": 0.918747,
+  "action_counts": {
+    "SHIP_NORMALLY": 1644,
+    "PRE_DISPATCH_CALL": 444,
+    "HOLD_AND_VERIFY": 8
+  },
+  "mean_score_shield_Y": 0.19090134165279013,
+  "mean_score_shield_N": 0.09222955653168255,
+  "mean_score_cod": 0.18236035755058477,
+  "mean_score_upi": 0.08224226338546714,
+  "oot_expected_roc_auc": 0.780746237889095,
+  "oot_expected_pr_auc": 0.4034064990692361,
+  "oot_expected_brier": 0.08546638455313188
+}
