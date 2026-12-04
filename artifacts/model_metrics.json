@@ -1,0 +1,433 @@
+{
+  "split_info": {
+    "train_rows": 8378,
+    "train_return_rate": 0.11398901885891621,
+    "val_rows": 2126,
+    "val_return_rate": 0.11523988711194733,
+    "blend_weights": {
+      "lr": 0.7,
+      "hgb": 0.3
+    }
+  },
+  "models_oot": {
+    "Naive Prior": {
+      "roc_auc": 0.5,
+      "pr_auc": 0.11523988711194733,
+      "log_loss": 0.35733998449574556,
+      "brier": 0.1019612202017594,
+      "ece": 0.0012508682530310844,
+      "pred_mean": 0.11398901885891624,
+      "actual_mean": 0.11523988711194733
+    },
+    "Logistic Regression (C=0.05)": {
+      "roc_auc": 0.7827534203474054,
+      "pr_auc": 0.411315303885088,
+      "log_loss": 0.29456272492385543,
+      "brier": 0.0850930767477807,
+      "ece": 0.015175138187974186,
+      "pred_mean": 0.11214108118462529,
+      "actual_mean": 0.11523988711194733
+    },
+    "HistGradientBoosting (Calibrated)": {
+      "roc_auc": 0.7645108442100923,
+      "pr_auc": 0.35588795858283173,
+      "log_loss": 0.3044734288250836,
+      "brier": 0.08819500873565399,
+      "ece": 0.00955761098178413,
+      "pred_mean": 0.11400362082135697,
+      "actual_mean": 0.11523988711194733
+    },
+    "RandomForest (Calibrated, benchmarked)": {
+      "roc_auc": 0.7569942171445929,
+      "pr_auc": 0.3664034028711398,
+      "log_loss": 0.30744643179178627,
+      "brier": 0.0883569057918028,
+      "ece": 0.008460495918890606,
+      "pred_mean": 0.1158472995064055,
+      "actual_mean": 0.11523988711194733
+    },
+    "Blend (LR+HGB)": {
+      "roc_auc": 0.780746237889095,
+      "pr_auc": 0.4034064990692361,
+      "log_loss": 0.295858589504942,
+      "brier": 0.08546638455313188,
+      "ece": 0.006581763611802533,
+      "pred_mean": 0.11269984307564479,
+      "actual_mean": 0.11523988711194733
+    }
+  },
+  "blend_bootstrap_ci": {
+    "roc_auc_ci95": [
+      0.7519313572601104,
+      0.8105308551634237
+    ],
+    "pr_auc_ci95": [
+      0.34549436699388136,
+      0.4658195659952082
+    ],
+    "brier_ci95": [
+      0.07674331776986174,
+      0.09379402346727199
+    ]
+  },
+  "ts_cv_oof_blend": {
+    "roc_auc": 0.7663198850612709,
+    "pr_auc": 0.3523941988980241,
+    "log_loss": 0.2980962138730485,
+    "brier": 0.08589501905500455,
+    "ece": 0.011445608042308193,
+    "pred_mean": 0.10120884497665646,
+    "actual_mean": 0.11149253731343284
+  },
+  "threshold_table": [
+    {
+      "threshold": 0.15,
+      "flagged_pct": 0.21777986829727186,
+      "flagged_count": 463,
+      "accuracy": 0.7986829727187206,
+      "precision": 0.3023758099352052,
+      "recall": 0.5714285714285714,
+      "f1": 0.3954802259887006,
+      "tp": 140,
+      "fp": 323,
+      "fn": 105,
+      "tn": 1558
+    },
+    {
+      "threshold": 0.2,
+      "flagged_pct": 0.14863593603010347,
+      "flagged_count": 316,
+      "accuracy": 0.8424270931326434,
+      "precision": 0.3575949367088608,
+      "recall": 0.46122448979591835,
+      "f1": 0.4028520499108734,
+      "tp": 113,
+      "fp": 203,
+      "fn": 132,
+      "tn": 1678
+    },
+    {
+      "threshold": 0.25,
+      "flagged_pct": 0.10912511759172154,
+      "flagged_count": 232,
+      "accuracy": 0.8640639698965192,
+      "precision": 0.4051724137931034,
+      "recall": 0.3836734693877551,
+      "f1": 0.3941299790356394,
+      "tp": 94,
+      "fp": 138,
+      "fn": 151,
+      "tn": 1743
+    },
+    {
+      "threshold": 0.3,
+      "flagged_pct": 0.07855126999059266,
+      "flagged_count": 167,
+      "accuracy": 0.8814675446848542,
+      "precision": 0.47904191616766467,
+      "recall": 0.32653061224489793,
+      "f1": 0.3883495145631068,
+      "tp": 80,
+      "fp": 87,
+      "fn": 165,
+      "tn": 1794
+    },
+    {
+      "threshold": 0.35,
+      "flagged_pct": 0.055503292568203196,
+      "flagged_count": 118,
+      "accuracy": 0.8922859830667921,
+      "precision": 0.5677966101694916,
+      "recall": 0.27346938775510204,
+      "f1": 0.3691460055096419,
+      "tp": 67,
+      "fp": 51,
+      "fn": 178,
+      "tn": 1830
+    },
+    {
+      "threshold": 0.4,
+      "flagged_pct": 0.04280338664158043,
+      "flagged_count": 91,
+      "accuracy": 0.8936970837253058,
+      "precision": 0.6043956043956044,
+      "recall": 0.22448979591836735,
+      "f1": 0.3273809523809524,
+      "tp": 55,
+      "fp": 36,
+      "fn": 190,
+      "tn": 1845
+    },
+    {
+      "threshold": 0.5,
+      "flagged_pct": 0.02116650987770461,
+      "flagged_count": 45,
+      "accuracy": 0.8946378174976481,
+      "precision": 0.7333333333333333,
+      "recall": 0.1346938775510204,
+      "f1": 0.22758620689655173,
+      "tp": 33,
+      "fp": 12,
+      "fn": 212,
+      "tn": 1869
+    },
+    {
+      "threshold": 0.6,
+      "flagged_pct": 0.011288805268109126,
+      "flagged_count": 24,
+      "accuracy": 0.8913452492944497,
+      "precision": 0.7916666666666666,
+      "recall": 0.07755102040816327,
+      "f1": 0.1412639405204461,
+      "tp": 19,
+      "fp": 5,
+      "fn": 226,
+      "tn": 1876
+    }
+  ],
+  "slice_analysis": {
+    "sales_channel": {
+      "app": {
+        "n": 706,
+        "actual_return_rate": 0.12039660056657224,
+        "pred_mean": 0.10825169997579907,
+        "roc_auc": 0.7602,
+        "brier": 0.0919,
+        "recall_at_025": 0.3294,
+        "precision_at_025": 0.3944
+      },
+      "marketplace": {
+        "n": 569,
+        "actual_return_rate": 0.1282952548330404,
+        "pred_mean": 0.13293540660511738,
+        "roc_auc": 0.7843,
+        "brier": 0.0953,
+        "recall_at_025": 0.4247,
+        "precision_at_025": 0.3735
+      },
+      "partner_outlet": {
+        "n": 269,
+        "actual_return_rate": 0.09665427509293681,
+        "pred_mean": 0.0959315537683506,
+        "roc_auc": 0.786,
+        "brier": 0.0699,
+        "recall_at_025": 0.4615,
+        "precision_at_025": 0.4444
+      },
+      "web": {
+        "n": 582,
+        "actual_return_rate": 0.10481099656357389,
+        "pred_mean": 0.10606242590018658,
+        "roc_auc": 0.7969,
+        "brier": 0.0753,
+        "recall_at_025": 0.377,
+        "precision_at_025": 0.451
+      }
+    },
+    "payment_mode": {
+      "cod": {
+        "n": 655,
+        "actual_return_rate": 0.1984732824427481,
+        "pred_mean": 0.18168293476258066,
+        "roc_auc": 0.7541,
+        "brier": 0.1325,
+        "recall_at_025": 0.5154,
+        "precision_at_025": 0.4295
+      },
+      "emi": {
+        "n": 268,
+        "actual_return_rate": 0.11194029850746269,
+        "pred_mean": 0.09110808404998372,
+        "roc_auc": 0.7644,
+        "brier": 0.0871,
+        "recall_at_025": 0.2667,
+        "precision_at_025": 0.4211
+      },
+      "prepaid_card": {
+        "n": 442,
+        "actual_return_rate": 0.08144796380090498,
+        "pred_mean": 0.08447659943090224,
+        "roc_auc": 0.7335,
+        "brier": 0.0663,
+        "recall_at_025": 0.2778,
+        "precision_at_025": 0.3571
+      },
+      "prepaid_upi": {
+        "n": 761,
+        "actual_return_rate": 0.06438896189224705,
+        "pred_mean": 0.07732184051967944,
+        "roc_auc": 0.7495,
+        "brier": 0.0556,
+        "recall_at_025": 0.1837,
+        "precision_at_025": 0.3103
+      }
+    },
+    "shield_member": {
+      "N": {
+        "n": 1648,
+        "actual_return_rate": 0.0891990291262136,
+        "pred_mean": 0.09441336119368762,
+        "roc_auc": 0.758,
+        "brier": 0.0706,
+        "recall_at_025": 0.3129,
+        "precision_at_025": 0.371
+      },
+      "Y": {
+        "n": 478,
+        "actual_return_rate": 0.20502092050209206,
+        "pred_mean": 0.17574612370632556,
+        "roc_auc": 0.766,
+        "brier": 0.1366,
+        "recall_at_025": 0.4898,
+        "precision_at_025": 0.4444
+      }
+    },
+    "family": {
+      "Air Fryer": {
+        "n": 300,
+        "actual_return_rate": 0.10666666666666667,
+        "pred_mean": 0.12989625295883558,
+        "roc_auc": 0.8467,
+        "brier": 0.0717,
+        "recall_at_025": 0.5,
+        "precision_at_025": 0.4571
+      },
+      "Ceiling Fan": {
+        "n": 320,
+        "actual_return_rate": 0.071875,
+        "pred_mean": 0.06827875152524363,
+        "roc_auc": 0.7863,
+        "brier": 0.0581,
+        "recall_at_025": 0.2609,
+        "precision_at_025": 0.4286
+      },
+      "Induction Cooktop": {
+        "n": 284,
+        "actual_return_rate": 0.1056338028169014,
+        "pred_mean": 0.08124697163982367,
+        "roc_auc": 0.8163,
+        "brier": 0.0749,
+        "recall_at_025": 0.3667,
+        "precision_at_025": 0.5238
+      },
+      "Mixer Grinder": {
+        "n": 301,
+        "actual_return_rate": 0.07641196013289037,
+        "pred_mean": 0.07054994220795091,
+        "roc_auc": 0.7554,
+        "brier": 0.0604,
+        "recall_at_025": 0.2174,
+        "precision_at_025": 0.4167
+      },
+      "Robot Vacuum": {
+        "n": 336,
+        "actual_return_rate": 0.18154761904761904,
+        "pred_mean": 0.18550701344604,
+        "roc_auc": 0.7124,
+        "brier": 0.1313,
+        "recall_at_025": 0.4754,
+        "precision_at_025": 0.3372
+      },
+      "Room Heater": {
+        "n": 316,
+        "actual_return_rate": 0.13291139240506328,
+        "pred_mean": 0.1131832139901935,
+        "roc_auc": 0.765,
+        "brier": 0.0982,
+        "recall_at_025": 0.3095,
+        "precision_at_025": 0.52
+      },
+      "Water Purifier": {
+        "n": 269,
+        "actual_return_rate": 0.12639405204460966,
+        "pred_mean": 0.1352262651078753,
+        "roc_auc": 0.7219,
+        "brier": 0.1002,
+        "recall_at_025": 0.4118,
+        "precision_at_025": 0.359
+      }
+    },
+    "is_gift": {
+      "N": {
+        "n": 1993,
+        "actual_return_rate": 0.11440040140491721,
+        "pred_mean": 0.10836792132790683,
+        "roc_auc": 0.7857,
+        "brier": 0.0838,
+        "recall_at_025": 0.3728,
+        "precision_at_025": 0.4293
+      },
+      "Y": {
+        "n": 133,
+        "actual_return_rate": 0.12781954887218044,
+        "pred_mean": 0.17761352761129698,
+        "roc_auc": 0.714,
+        "brier": 0.1097,
+        "recall_at_025": 0.5294,
+        "precision_at_025": 0.2647
+      }
+    }
+  },
+  "top_permutation_features": [
+    {
+      "feature": "shield_flag",
+      "importance_mean": 0.02675
+    },
+    {
+      "feature": "promised_delivery_days",
+      "importance_mean": 0.02412
+    },
+    {
+      "feature": "customer_prior_returns",
+      "importance_mean": 0.01472
+    },
+    {
+      "feature": "discount_pct",
+      "importance_mean": 0.01049
+    },
+    {
+      "feature": "is_cod",
+      "importance_mean": 0.00943
+    },
+    {
+      "feature": "cod_x_log_value",
+      "importance_mean": 0.00867
+    },
+    {
+      "feature": "shield_x_cod",
+      "importance_mean": 0.00466
+    },
+    {
+      "feature": "cod_x_promised_days",
+      "importance_mean": 0.00449
+    },
+    {
+      "feature": "discount_amount_inr",
+      "importance_mean": 0.00421
+    },
+    {
+      "feature": "prior_return_rate",
+      "importance_mean": 0.00409
+    },
+    {
+      "feature": "payment_mode",
+      "importance_mean": 0.00385
+    },
+    {
+      "feature": "is_weekend",
+      "importance_mean": 0.00241
+    },
+    {
+      "feature": "warranty_months",
+      "importance_mean": 0.00179
+    },
+    {
+      "feature": "days_since_launch",
+      "importance_mean": 0.00103
+    },
+    {
+      "feature": "qty",
+      "importance_mean": 0.00102
+    }
+  ]
+}
